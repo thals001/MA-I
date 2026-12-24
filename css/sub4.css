@@ -1,0 +1,448 @@
+/* COMMUNITY 레이아웃 */
+html:has(> body.community-page) {
+  scrollbar-gutter: stable;
+}
+
+.community-page {
+  background-color: var(--page-background-color);
+}
+
+.community-page .site-header {
+  background-color: var(--page-background-color);
+}
+
+.community {
+  --community-content-top: 15rem;
+  --community-divider: #999999;
+  --community-table-heading: #E8E8E8;
+
+  display: grid;
+  grid-template-columns: minmax(6.25rem, 1fr) minmax(0, 47.0625rem) minmax(6.25rem, 1fr);
+  align-items: start;
+  width: min(calc(100% - 8rem), 93.375rem);
+  margin-inline: auto;
+  color: var(--border-color);
+}
+
+.community-panel {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  inset-inline-start: -0.03125rem;
+  min-width: 0;
+}
+
+.community :focus-visible {
+  outline: 2px solid var(--header-text-color);
+  outline-offset: 2px;
+}
+
+/* COMMUNITY 클릭 커서 */
+.community-page a[href],
+.community-page button:enabled,
+.community-notice__item > summary,
+.community-table > tbody > tr,
+.community-pages > span {
+  cursor: pointer;
+}
+
+/* 게시판 탭 */
+.community-tabs {
+  --community-compact-header-height: 5rem;
+
+  position: sticky;
+  inset-block-start: calc(var(--community-compact-header-height) + 1rem);
+  grid-column: 1;
+  grid-row: 1;
+  width: 6.25rem;
+  margin-block-start: var(--community-content-top);
+  border-inline-end: 1px solid;
+  color: var(--border-color);
+}
+
+.community-tabs:has(#community-tab-qna[aria-selected="true"]) {
+  color: var(--footer-text-color);
+}
+
+.community-tabs__button {
+  display: block;
+  width: 100%;
+  height: 2.125rem;
+  padding: 0.125rem 0 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  font-size: 1.125rem;
+  line-height: 1.25rem;
+}
+
+.community-tabs__button[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.community-tabs__button:last-child {
+  height: 2.0625rem;
+}
+
+/* 태블릿 스티키 탭 */
+@media (max-width: 1024px) {
+  .community-tabs {
+    --community-compact-header-height: 4.375rem;
+  }
+}
+
+/* 모바일 스티키 탭 */
+@media (max-width: 600px) {
+  .community-tabs {
+    --community-compact-header-height: 5.25rem;
+  }
+}
+
+/* NOTICE 공지사항 */
+@property --community-notice-expanded-spacing {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.community-page:has(.community-notice details[open]) {
+  --community-notice-expanded-spacing: 0.625rem;
+}
+
+.community-notice {
+  padding-block: calc(var(--community-content-top) + 1.0625rem)
+    calc(9.5rem - var(--community-notice-expanded-spacing, 0rem));
+}
+
+/* 공지사항 펼침·닫힘 모션 */
+@supports selector(::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+  @media (prefers-reduced-motion: no-preference) {
+    .community-page {
+      --community-notice-motion: 0.4s ease-in-out;
+      transition: --community-notice-expanded-spacing var(--community-notice-motion);
+    }
+
+    .community-notice__item::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      contain: layout;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--community-notice-motion),
+        opacity var(--community-notice-motion),
+        content-visibility var(--community-notice-motion) allow-discrete;
+    }
+
+    .community-notice__item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* 공지사항 제목과 본문 */
+.community-notice__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.1875rem;
+  padding: 0.75rem 0.8125rem 0 0.6875rem;
+  border-block-end: 2px solid var(--community-divider);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.community-notice__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.community-notice__item summary::after,
+.community-pages__arrow::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-block-end: 1px solid currentColor;
+  border-inline-start: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.community-notice__item summary::after {
+  flex: none;
+  margin-inline-end: -0.0625rem;
+  color: var(--footer-text-color);
+}
+
+.community-notice__item[open] summary::after {
+  transform: translate(-0.1875rem, -0.25rem) rotate(-45deg);
+}
+
+.community-notice__item--featured summary {
+  min-height: 2.9375rem;
+  padding-block-start: 0.375rem;
+  border-image: linear-gradient(#83898E 50%, var(--community-divider) 50%) 1;
+  background-color: #D4DFEA;
+  font-weight: 600;
+}
+
+.community-notice__copy {
+  display: grid;
+  gap: 1lh;
+  padding: 1.375rem 0.1875rem 2.5625rem;
+  color: var(--footer-text-color);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.community-notice__item--featured .community-notice__copy {
+  gap: 1rem;
+  padding-block-end: 2.5625rem;
+}
+
+.community-notice__item--shipping .community-notice__copy {
+  line-height: 1.0625rem;
+  padding-block-end: 2.5rem;
+}
+
+.community-notice__item--shipping h3,
+.community-notice__item--shipping ul {
+  line-height: 1.125rem;
+}
+
+.community-notice__item--shipping ul:has(li + li) {
+  line-height: 1rem;
+}
+
+.community-notice__item:last-child .community-notice__copy {
+  padding-block-end: 0.125rem;
+}
+
+.community-notice__copy h3 {
+  font-weight: 500;
+}
+
+.community-notice__item:last-child h3 {
+  font-weight: 400;
+}
+
+.community-notice__copy li::before {
+  content: "- ";
+}
+
+/* 게시판 목록 공통 */
+.community-table {
+  width: 100%;
+  border-collapse: separate;
+  table-layout: fixed;
+  font-size: 0.75rem;
+}
+
+.community-table th {
+  height: 2.6875rem;
+  padding: 0;
+  background-color: var(--community-table-heading);
+  font-weight: 400;
+}
+
+.community-table td {
+  padding: 0;
+}
+
+/* REVIEW 상품 리뷰 */
+.community-reviews {
+  padding-block: var(--community-content-top) 8.75rem;
+}
+
+.community-reviews th,
+.community-reviews td {
+  border-block-end: 2px solid var(--community-divider);
+}
+
+.community-reviews th {
+  height: 2.75rem;
+  padding-block-start: 0.125rem;
+  border-image: linear-gradient(#8D8D8D 50%, var(--community-divider) 50%) 1;
+}
+
+.community-reviews__product {
+  width: 5rem;
+}
+
+.community-reviews__title {
+  text-indent: 0.5625rem;
+}
+
+.community-reviews__date {
+  width: 5.375rem;
+  text-indent: 0.1875rem;
+}
+
+.community-reviews td {
+  height: 6.5rem;
+}
+
+.community-reviews td:nth-child(2) {
+  padding-inline: 0.5rem;
+}
+
+.community-reviews td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.community-reviews img {
+  display: block;
+  max-width: 100%;
+  max-height: 6.25rem;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.community-reviews p + p {
+  margin-block-start: 0.375rem;
+}
+
+/* Q&A 문의 */
+.community-qna {
+  padding-block: var(--community-content-top) 8.9375rem;
+  inset-inline-start: 0.03125rem;
+}
+
+.community-qna thead {
+  transform: translateX(-0.1875rem);
+}
+
+.community-qna th {
+  height: 2.75rem;
+  border-block-end: 1px solid var(--page-background-color);
+}
+
+.community-qna__date {
+  width: 8.5rem;
+}
+
+.community-qna th:first-child {
+  text-indent: 0.125rem;
+}
+
+.community-qna th:last-child {
+  padding-inline-start: 3.75rem;
+}
+
+.community-qna td {
+  height: 3.1875rem;
+  padding-block-start: 0.75rem;
+  border-block-end: 2px solid var(--community-divider);
+  font-size: 0.875rem;
+}
+
+.community-qna td:first-child {
+  padding-inline-start: 0.375rem;
+}
+
+.community-qna td:last-child {
+  padding-inline-end: 0.1875rem;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.community-qna__lock {
+  position: relative;
+  display: inline-block;
+  width: 0.8125rem;
+  height: 0.625rem;
+  margin-inline-end: 0.375rem;
+  border: 1px solid;
+  border-radius: 0.1875rem;
+  color: var(--footer-text-color);
+  vertical-align: -0.25rem;
+}
+
+.community-qna__lock::before,
+.community-qna__lock::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.community-qna__lock::before {
+  inset-block-end: 100%;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid;
+  border-block-end: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.community-qna__lock::after {
+  inset-block-start: 0.125rem;
+  width: 1px;
+  height: 0.1875rem;
+  background-color: currentColor;
+}
+
+/* 목록 페이지 번호 */
+.community-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.0625rem;
+  height: 2rem;
+  margin-block-start: 2.125rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.community-qna .community-pages {
+  color: var(--footer-text-color);
+}
+
+.community-pages span {
+  min-width: 0.875rem;
+  text-align: center;
+}
+
+.community-pages [aria-current="page"] {
+  box-shadow: inset 0 -2px #BFBFBF;
+}
+
+.community-pages__arrow {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline: -0.25rem;
+}
+
+.community-pages__arrow--next::before {
+  transform: rotate(225deg);
+}
+
+/* COMMUNITY 푸터 */
+.community-page .site-footer {
+  padding-block: var(--community-footer-top, 5.6875rem) 7.0625rem;
+}
+
+.community:has(.community-notice:not([hidden])) + .site-footer {
+  --community-footer-top: calc(5.6875rem + var(--community-notice-expanded-spacing, 0rem));
+}
+
+.community:has(.community-qna:not([hidden])) + .site-footer {
+  --community-footer-top: 5.8125rem;
+}
+
+.community:has(.community-reviews:not([hidden])) + .site-footer {
+  --community-footer-top: 6rem;
+  color: var(--border-color);
+}
+
+.community-page .site-footer__logo img {
+  aspect-ratio: 231 / 94;
+  transform: scaleX(1.0342);
+}
+
+.community-page .site-footer__company,
+.community-page .site-footer__links {
+  padding-block-start: 0.3125rem;
+}

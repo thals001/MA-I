@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHOP | MA:I</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sub2.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/sub2.js" defer></script>
+</head>
+<body>
+  <!-- 공통 헤더 -->
+  <header class="site-header" data-site-header>
+    <a class="site-header__logo" href="index.html" aria-label="MA:I 홈">
+      <img src="images/header_logo.svg" alt="" width="150" height="62">
+    </a>
+
+    <nav class="site-header__nav" aria-label="주 메뉴">
+      <ul class="site-header__menu">
+        <li><a href="sub2.html" aria-current="page">SHOP</a></li>
+        <li><a href="sub1.html">ABOUT</a></li>
+        <li><a href="sub3.html">LOOKBOOK</a></li>
+        <li><a href="sub4.html">COMMUNITY</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-header__actions" aria-label="계정 및 쇼핑 도구">
+      <a href="account.html" aria-label="계정"><img src="images/user_icon.svg" alt="" width="30" height="30"></a>
+      <a href="cart.html" aria-label="장바구니"><img class="site-header__icon--cart" src="images/cart_icon.svg" alt="" width="30" height="30"></a>
+      <a href="search.html" aria-label="검색"><img class="site-header__icon--search" src="images/search_icon.svg" alt="" width="30" height="30"></a>
+    </nav>
+  </header>
+
+  <!-- SHOP 본문 -->
+  <main class="shop">
+    <!-- 카테고리 및 필터 -->
+    <div class="shop-toolbar">
+      <h1 class="shop-toolbar__title" lang="en">ALL</h1>
+
+      <div class="shop-toolbar__controls">
+        <div class="shop-dropdown" data-shop-dropdown="category" lang="en">
+          <button class="shop-toolbar__button" type="button" aria-expanded="false" aria-controls="shop-category-options">
+            <span class="shop-toolbar__label">CATEGORY</span>
+          </button>
+          <ul class="shop-dropdown__options" id="shop-category-options" aria-label="상품 카테고리" inert>
+            <li><button class="shop-dropdown__option" type="button" data-value="all" aria-pressed="true">ALL</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="outer" aria-pressed="false">OUTER</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="top" aria-pressed="false">TOP</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="acc" aria-pressed="false">ACC</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="bag" aria-pressed="false">BAG</button></li>
+          </ul>
+        </div>
+        <div class="shop-dropdown shop-dropdown--filter" data-shop-dropdown="filter">
+          <button class="shop-toolbar__button" type="button" aria-expanded="false" aria-controls="shop-filter-options">
+            <span class="shop-toolbar__label" lang="en">FILTER</span>
+          </button>
+          <ul class="shop-dropdown__options" id="shop-filter-options" aria-label="상품 정렬" inert>
+            <li><button class="shop-dropdown__option" type="button" data-value="newest" aria-pressed="false">신상품순</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="popular" aria-pressed="false">인기상품순</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="price-asc" aria-pressed="false">낮은 가격순</button></li>
+            <li><button class="shop-dropdown__option" type="button" data-value="price-desc" aria-pressed="false">높은 가격순</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상품목록 -->
+    <section class="shop-catalog" aria-label="상품목록">
+      <ul class="shop-catalog__grid" id="shop-catalog-products">
+        <li class="shop-product" data-category="outer" data-popularity="96">
+          <div class="shop-product__media" style="--shop-image-width: 107.4%">
+            <img class="shop-product__image" src="images/Pigment Zip-Up–Dusty Blue.png" width="480" height="675" alt="">
+            <img class="shop-product__model-image" src="images/pigment_zip_up_dusty_blue_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie–Dusty Blue 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Pigment Washed Zip-Up Hoodie–Dusty Blue</h2>
+          <p class="shop-product__price">KRW 78,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="93">
+          <div class="shop-product__media" style="--shop-image-width: 97.2%">
+            <img class="shop-product__image" src="images/Pigment Zip-Up–Dusty Lavender.png" width="309" height="399" alt="">
+            <img class="shop-product__model-image" src="images/main_best4.jpg" width="309" height="399" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie–Dusty Lavender 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Pigment Washed Zip-Up Hoodie–Dusty Lavender</h2>
+          <p class="shop-product__price">KRW 78,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="78">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/pigment_zip_up_sage_green.png" width="442" height="612" alt="">
+            <img class="shop-product__model-image" src="images/pigment_zip_up_sage_green_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie–Sage Green 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Pigment Washed Zip-Up Hoodie–Sage Green</h2>
+          <p class="shop-product__price">KRW 78,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="74">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/pigment_zip_up_deep_taupe.png" width="442" height="612" alt="">
+            <img class="shop-product__model-image" src="images/pigment_zip_up_deep_taupe_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie–Deep Taupe 찜" aria-pressed="false" data-favorite-base-dark-at="(max-width: 495px)" data-favorite-model-dark-at="(min-width: 1073px)">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Pigment Washed Zip-Up Hoodie–Deep Taupe</h2>
+          <p class="shop-product__price">KRW 78,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="89">
+          <div class="shop-product__media" style="--shop-image-width: 100.6%">
+            <img class="shop-product__image" src="images/Pigment Zip-Up–Gray.png" width="309" height="399" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/main_best5.jpg" width="309" height="399" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie–Gray 찜" aria-pressed="false" data-favorite-model-dark-at="all">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Pigment Washed Zip-Up Hoodie–Gray</h2>
+          <p class="shop-product__price">KRW 78,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="82">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/pigment_zip_up_charcoal.png" width="442" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/pigment_zip_up_charcoal_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie–Charcoal 찜" aria-pressed="false" data-favorite-base-dark-at="(max-width: 503px)">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Pigment Washed Zip-Up Hoodie–Charcoal</h2>
+          <p class="shop-product__price">KRW 78,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="94">
+          <div class="shop-product__media" style="--shop-image-width: 97.3%">
+            <img class="shop-product__image" src="images/Basic Zip-Up-Ivory.png" width="309" height="399" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/main_best3.jpg" width="309" height="399" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Basic Zip-Up Hoodie–Ivory 찜" aria-pressed="false" data-favorite-model-dark-at="(max-width: 1152px), (min-width: 1601px)">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Basic Zip-Up Hoodie–Ivory</h2>
+          <p class="shop-product__price">KRW 65,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="85">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/basic_zip_up_lavender.png" width="443" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/basic_zip_up_lavender_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Basic Zip-Up Hoodie–Lavender 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Basic Zip-Up Hoodie–Lavender</h2>
+          <p class="shop-product__price">KRW 65,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="88">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/basic_zip_up_dusty_blue.png" width="443" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/basic_zip_up_dusty_blue_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Basic Zip-Up Hoodie–Dusty Blue 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Basic Zip-Up Hoodie–Dusty Blue</h2>
+          <p class="shop-product__price">KRW 65,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="80">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/basic_zip_up_navy.png" width="442" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/basic_zip_up_navy_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Basic Zip-Up Hoodie–Navy 찜" aria-pressed="false" data-favorite-base-dark-at="(max-width: 479px)" data-favorite-model-dark-at="all">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Basic Zip-Up Hoodie–Navy</h2>
+          <p class="shop-product__price">KRW 65,000</p>
+        </li>
+        <li class="shop-product" data-category="outer" data-popularity="92">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/basic_zip_up_black.png" width="442" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/basic_zip_up_black_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Basic Zip-Up Hoodie–Black 찜" aria-pressed="false" data-favorite-base-dark-at="(max-width: 479px)">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Basic Zip-Up Hoodie–Black</h2>
+          <p class="shop-product__price">KRW 65,000</p>
+        </li>
+        <li class="shop-product" data-category="top" data-popularity="91">
+          <div class="shop-product__media" style="--shop-image-width: 84.6%">
+            <img class="shop-product__image" src="images/Symbol Long Sleeve–Steel Blue.png" width="309" height="399" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/main_best6.jpg" width="309" height="399" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Symbol Long Sleeve–Steel Blue 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Symbol Long Sleeve–Steel Blue</h2>
+          <p class="shop-product__price">KRW 56,900</p>
+        </li>
+        <li class="shop-product" data-category="top" data-popularity="87">
+          <div class="shop-product__media" style="--shop-image-width: 100.6%">
+            <img class="shop-product__image" src="images/Symbol Long Sleeve–Lilac Gray.png" width="480" height="675" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/symbol_long_sleeve_lilac_gray_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Symbol Long Sleeve–Lilac Gray 찜" aria-pressed="false" data-favorite-model-dark-at="all">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Symbol Long Sleeve–Lilac Gray</h2>
+          <p class="shop-product__price">KRW 56,900</p>
+        </li>
+        <li class="shop-product" data-category="top" data-popularity="75">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/symbol_long_sleeve_dusty_green.png" width="442" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/symbol_long_sleeve_dusty_green_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Symbol Long Sleeve–Dusty Green 찜" aria-pressed="false" data-favorite-model-dark-at="(max-width: 1200px)">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Symbol Long Sleeve–Dusty Green</h2>
+          <p class="shop-product__price">KRW 56,900</p>
+        </li>
+        <li class="shop-product" data-category="top" data-popularity="79">
+          <div class="shop-product__media">
+            <img class="shop-product__image" src="images/long_sleeve_beige.png" width="442" height="612" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/long_sleeve_beige_model.jpg" width="442" height="612" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Typography Long Sleeve–Beige 찜" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Typography Long Sleeve–Beige</h2>
+          <p class="shop-product__price">KRW 45,900</p>
+        </li>
+        <li class="shop-product" data-category="top" data-popularity="84">
+          <div class="shop-product__media" style="--shop-image-width: 91.8%; --shop-image-center: 52.5%">
+            <img class="shop-product__image" src="images/Long Sleeve–Khaki.png" width="309" height="399" alt="" loading="lazy">
+            <img class="shop-product__model-image" src="images/main_best2.jpg" width="309" height="399" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-label="Typography Long Sleeve–Khaki 찜" aria-pressed="false" data-favorite-model-dark-at="(min-width: 1585px)">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en">Typography Long Sleeve–Khaki</h2>
+          <p class="shop-product__price">KRW 45,900</p>
+        </li>
+      </ul>
+
+      <!-- MORE 버튼 -->
+      <div class="shop-catalog__more">
+        <button class="shop-catalog__more-button" type="button" lang="en" aria-controls="shop-catalog-products" hidden>MORE</button>
+      </div>
+
+      <!-- 추가 상품 카드 -->
+      <template id="shop-product-template">
+        <li class="shop-product">
+          <div class="shop-product__media">
+            <img class="shop-product__image" alt="" loading="lazy">
+            <img class="shop-product__model-image" alt="" loading="lazy">
+            <button class="shop-product__favorite product-favorite" type="button" aria-pressed="false">
+              <img src="images/heart_icon.svg" width="24" height="21" alt="">
+            </button>
+          </div>
+          <h2 class="shop-product__name" lang="en"></h2>
+          <p class="shop-product__price"></p>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="#top" data-footer-back-to-top aria-label="MA:I 페이지 맨 위로">
+        <img src="images/logo.svg" width="231" height="97" alt="">
+      </a>
+
+      <div class="site-footer__company" aria-label="회사 정보">
+        <p>MA:I COMPANY COMPANY NO. 123-45-67890</p>
+        <p>CEO SOMIN PARK NETWORK NO. 2027-부산중구-0107</p>
+        <p>ADD 부산광역시 중구 중앙대로 26 다원중앙타워 빌딩 10층</p>
+        <p>CPO SOMIN PARK (mai@naver.com)</p>
+      </div>
+
+      <nav class="site-footer__links" aria-label="소셜 미디어">
+        <ul>
+          <li><a href="#">INSTAGRAM</a></li>
+          <li><a href="#">KAKAO</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__links" aria-label="이용 안내">
+        <ul>
+          <li><a href="#">GUIDE</a></li>
+          <li><a href="#">AGREEMENT</a></li>
+          <li><a href="#">PRIVACY</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

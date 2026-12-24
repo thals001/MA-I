@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MA:I</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sub1.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/sub1.js" defer></script>
+</head>
+<body>
+  <!-- 공통 헤더 -->
+  <header class="site-header" data-site-header>
+    <a class="site-header__logo" href="index.html" aria-label="MA:I 홈">
+      <img src="images/header_logo.svg" alt="" width="150" height="62">
+    </a>
+
+    <nav class="site-header__nav" aria-label="주 메뉴">
+      <ul class="site-header__menu">
+        <li><a href="sub2.html">SHOP</a></li>
+        <li><a href="sub1.html" aria-current="page">ABOUT</a></li>
+        <li><a href="sub3.html">LOOKBOOK</a></li>
+        <li><a href="sub4.html">COMMUNITY</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-header__actions" aria-label="계정 및 쇼핑 도구">
+      <a href="account.html" aria-label="계정"><img src="images/user_icon.svg" alt="" width="30" height="30"></a>
+      <a href="cart.html" aria-label="장바구니"><img class="site-header__icon--cart" src="images/cart_icon.svg" alt="" width="30" height="30"></a>
+      <a href="search.html" aria-label="검색"><img class="site-header__icon--search" src="images/search_icon.svg" alt="" width="30" height="30"></a>
+    </nav>
+  </header>
+
+  <!-- 서브페이지 본문 -->
+  <main>
+    <!-- 어바웃 비주얼 -->
+    <section class="about-visual" aria-labelledby="about-visual-title">
+      <div class="about-visual__intro">
+        <h1 class="about-visual__title" id="about-visual-title" lang="en">ABOUT US</h1>
+        <div class="about-visual__slogan">
+          <p class="about-visual__slogan-en font-en" lang="en">Simple, Never Ordinary.</p>
+          <p>심플하지만 평범하지 않게.</p>
+        </div>
+      </div>
+      <div class="about-visual__media">
+        <img class="about-visual__image" src="images/about_visual.jpg" width="777" height="1125" alt="파란 의자 옆에 놓인 테니스공, 검은 가방과 파란 MA:I 모자" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- 브랜드 스토리 -->
+    <section class="brand-story" aria-labelledby="brand-story-title">
+      <div class="brand-story__intro">
+        <div class="brand-story__copy">
+          <h2 class="brand-story__title font-en" id="brand-story-title" lang="en">
+            Different Styles,
+            <span>Your Own Way.</span>
+          </h2>
+          <p class="brand-story__description">
+            매일 입는 옷이지만 매일 같은 스타일일 필요는 없습니다. 때로는 편안하게, 때로는 새로운 조합으로.<br>
+            MA:I는 일상 속에서 자신만의 취향을 발견하고 표현할 수 있는 다양한 스타일을 담습니다.
+          </p>
+        </div>
+        <img class="brand-story__portrait" src="images/about_model_male.jpg" width="432" height="550" alt="라일락색 후드 집업을 입고 목에 헤드폰을 건 모델" loading="lazy">
+      </div>
+      <img class="brand-story__group" src="images/about_model_group.jpg" width="599" height="873" alt="라일락색, 차콜색, 아이보리색 상의를 각기 다르게 연출한 세 모델" loading="lazy">
+    </section>
+
+    <!-- 브랜드 아이덴티티 -->
+    <section class="brand-identity" aria-labelledby="brand-identity-title">
+      <div class="brand-identity__symbol">
+        <img src="images/about_metal_symbol.gif" width="960" height="540" alt="움직이는 MA:I 메탈 심볼" loading="lazy">
+        <span class="brand-identity__symbol-trigger" aria-hidden="true"></span>
+      </div>
+      <div class="brand-identity__copy">
+        <h2 class="brand-identity__heading font-en" id="brand-identity-title" lang="en">
+          An Exploration of Form,<br>
+          Texture and Movement.
+        </h2>
+        <div class="brand-identity__details">
+          <p class="brand-identity__tagline font-en" lang="en">The Elements That Define MA:I.</p>
+          <p class="brand-identity__description">
+            미니멀한 디자인에서 출발합니다. 편안한 실루엣과 다양한 소재,<br>
+            그래픽을 조합해 브랜드의 정체성을 만들어갑니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 브랜드 디테일 -->
+    <section class="brand-detail" aria-labelledby="brand-detail-title">
+      <div class="brand-detail__marquee">
+        <h2 class="brand-detail__title font-en" id="brand-detail-title" lang="en">LOOK A LITTLE CLOSER</h2>
+      </div>
+
+      <figure class="brand-detail__embroidery">
+        <img src="images/about_bag_detail.jpg" width="256" height="256" alt="라일락색 가방의 같은 색 실로 수놓은 MA:I 심볼" loading="lazy">
+        <figcaption class="brand-detail__caption font-en" lang="en">TONE-ON-TONE EMBROIDERY</figcaption>
+      </figure>
+
+      <img class="brand-detail__portrait" src="images/about_bag_model.jpg" width="460" height="616" alt="라일락색 가방을 들어 보이는 모델" loading="lazy">
+
+      <figure class="brand-detail__typography">
+        <img src="images/about_typography_detail.jpg" width="256" height="256" alt="카키색 상의에 인쇄된 흐릿한 라일락색 레터링" loading="lazy">
+        <figcaption class="brand-detail__caption font-en" lang="en">MOTION BLUR TYPOGRAPHY</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="#top" data-footer-back-to-top aria-label="MA:I 페이지 맨 위로">
+        <img src="images/logo.svg" width="231" height="97" alt="">
+      </a>
+
+      <div class="site-footer__company" aria-label="회사 정보">
+        <p>MA:I COMPANY COMPANY NO. 123-45-67890</p>
+        <p>CEO SOMIN PARK NETWORK NO. 2027-부산중구-0107</p>
+        <p>ADD 부산광역시 중구 중앙대로 26 다원중앙타워 빌딩 10층</p>
+        <p>CPO SOMIN PARK (mai@naver.com)</p>
+      </div>
+
+      <nav class="site-footer__links" aria-label="소셜 미디어">
+        <ul>
+          <li><a href="#">INSTAGRAM</a></li>
+          <li><a href="#">KAKAO</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__links" aria-label="이용 안내">
+        <ul>
+          <li><a href="#">GUIDE</a></li>
+          <li><a href="#">AGREEMENT</a></li>
+          <li><a href="#">PRIVACY</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

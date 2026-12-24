@@ -1,0 +1,341 @@
+/* SHOP 본문 */
+.shop {
+  width: min(100%, 120rem);
+  margin-inline: auto;
+  padding: 7.5rem 4rem 0;
+  color: var(--border-color);
+  background-color: var(--page-background-color);
+}
+
+/* 카테고리 및 필터 */
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 8.125rem;
+  padding-block-start: 0.625rem;
+  padding-inline-end: 2.5rem;
+}
+
+.shop-toolbar__title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.shop-toolbar__controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3.375rem;
+}
+
+.shop-dropdown {
+  --shop-dropdown-width: 7.625rem;
+  --shop-dropdown-rule-inset: 0.625rem;
+
+  position: relative;
+}
+
+.shop-dropdown--filter {
+  --shop-dropdown-width: 5.625rem;
+  --shop-dropdown-rule-inset: 0.5rem;
+}
+
+.shop-toolbar__button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.1875rem;
+  align-items: center;
+  width: var(--shop-dropdown-width);
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-family: Pretendard, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shop-toolbar__label {
+  white-space: nowrap;
+}
+
+.shop-toolbar__label:lang(ko) {
+  letter-spacing: -0.025em;
+}
+
+.shop-toolbar__button::after {
+  content: "";
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin-inline: 0.1875rem;
+  border-right: 0.125rem solid #737373;
+  border-bottom: 0.125rem solid #737373;
+  transform: translateY(-0.1875rem) rotate(45deg);
+}
+
+/* 카테고리 및 필터 드롭다운 */
+.shop-dropdown__options {
+  position: absolute;
+  inset: calc(100% + 0.4375rem) -0.8125rem auto;
+  padding: 0.625rem 0.8125rem 0.5625rem;
+  background: var(--page-background-color);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.25rem);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.shop-dropdown--filter .shop-dropdown__options {
+  inset-inline-end: -0.9375rem;
+}
+
+.shop-dropdown__options::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--shop-dropdown-rule-inset) auto;
+  border-block-start: 1px solid #CCCCCC;
+}
+
+.shop-toolbar__button[aria-expanded="true"] + .shop-dropdown__options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.shop-dropdown__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  width: 100%;
+  min-height: 2.0625rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.shop-dropdown__option:enabled {
+  cursor: pointer;
+}
+
+.shop-dropdown__option:enabled:hover,
+.shop-dropdown__option[aria-pressed="true"] {
+  color: var(--brand-main-color);
+}
+
+.shop-dropdown__option[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.shop-dropdown__option[aria-pressed="true"]::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.375rem;
+  margin-inline-end: 0.25rem;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+/* 태블릿 카테고리 및 필터 */
+@media (max-width: 1024px) {
+  .shop-toolbar__controls {
+    gap: 2rem;
+  }
+}
+
+/* 모바일 카테고리 및 필터 */
+@media (max-width: 600px) {
+  .shop-toolbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-inline-end: 0;
+  }
+
+  .shop-toolbar__controls {
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  .shop-dropdown {
+    --shop-dropdown-width: 5.625rem;
+  }
+
+  .shop-toolbar__button {
+    font-size: 0.875rem;
+  }
+}
+
+/* 드롭다운 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .shop-dropdown__options {
+    transition: none;
+  }
+}
+
+/* 상품목록 */
+.shop-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 7.5rem;
+}
+
+.shop-product__media {
+  position: relative;
+  aspect-ratio: 448 / 630;
+  overflow: hidden;
+}
+
+/* 상품 이미지 */
+.shop-product__image {
+  position: absolute;
+  inset-block-start: var(--shop-image-center, 48.73%);
+  inset-inline-start: 50%;
+  display: block;
+  width: var(--shop-image-width, 98.7%);
+  height: auto;
+  translate: -50% -50%;
+}
+
+/* PC 상품 모델컷 호버 */
+.shop-product__model-image {
+  display: none;
+}
+
+@media (width > 1024px) and (hover: hover) and (pointer: fine) {
+  .shop-product__model-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .shop-product__media:hover .shop-product__model-image {
+    opacity: 1;
+  }
+
+  .shop-product__media:hover .product-favorite__svg {
+    color: var(--favorite-model-color);
+  }
+}
+
+/* 모델컷 호버 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .shop-product__model-image {
+    transition: none;
+  }
+}
+
+/* 상품 찜 버튼 */
+.shop-product__favorite {
+  position: absolute;
+  inset-block-start: 1.4375rem;
+  inset-inline-end: calc(10% - 0.75rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shop-product__favorite img {
+  width: 1.5rem;
+  height: auto;
+}
+
+.shop-product__favorite:focus-visible {
+  outline: 2px solid var(--border-color);
+  outline-offset: 2px;
+}
+
+/* 모바일 상품 찜 아이콘 */
+@media (max-width: 600px) {
+  .shop-product__favorite img {
+    width: 1.25rem;
+  }
+}
+
+.shop-product__name,
+.shop-product__price {
+  margin-inline: 0.1875rem;
+}
+
+.shop-product__name {
+  margin-block-start: 1rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+.shop-product__price {
+  margin-block-start: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+/* MORE 버튼 */
+.shop-catalog__more {
+  display: flex;
+  justify-content: center;
+  padding-block-end: 2.0625rem;
+}
+
+.shop-catalog__more-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3125rem;
+  margin-block-start: 10.25rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 0.825rem;
+  font-weight: 400;
+  line-height: 0.875rem;
+  cursor: pointer;
+}
+
+.shop-catalog__more-button[hidden] {
+  display: none;
+}
+
+.shop-catalog__more-button::after {
+  content: "";
+  width: 0.89375rem;
+  height: 0.61875rem;
+  background-color: currentColor;
+  clip-path: polygon(
+    0 0,
+    0.0975rem 0,
+    50% calc(100% - 0.12375rem),
+    calc(100% - 0.0975rem) 0,
+    100% 0,
+    50% 100%
+  );
+}
+
+/* 상품 추가 시 뒤로 밀리는 영역을 스크롤 기준에서 제외한다. */
+.shop-catalog__more,
+.shop + .site-footer {
+  overflow-anchor: none;
+}

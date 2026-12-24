@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COMMUNITY | MA:I</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/sub4.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/sub4.js" defer></script>
+</head>
+<body class="community-page">
+  <!-- 공통 헤더 -->
+  <header class="site-header" data-site-header>
+    <a class="site-header__logo" href="index.html" aria-label="MA:I 홈">
+      <img src="images/header_logo.svg" alt="" width="150" height="62">
+    </a>
+
+    <nav class="site-header__nav" aria-label="주 메뉴">
+      <ul class="site-header__menu">
+        <li><a href="sub2.html">SHOP</a></li>
+        <li><a href="sub1.html">ABOUT</a></li>
+        <li><a href="sub3.html">LOOKBOOK</a></li>
+        <li><a href="sub4.html" aria-current="page">COMMUNITY</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-header__actions" aria-label="계정 및 쇼핑 도구">
+      <a href="account.html" aria-label="계정"><img src="images/user_icon.svg" alt="" width="30" height="30"></a>
+      <a href="cart.html" aria-label="장바구니"><img class="site-header__icon--cart" src="images/cart_icon.svg" alt="" width="30" height="30"></a>
+      <a href="search.html" aria-label="검색"><img class="site-header__icon--search" src="images/search_icon.svg" alt="" width="30" height="30"></a>
+    </nav>
+  </header>
+
+  <!-- COMMUNITY 본문 -->
+  <main class="community" aria-label="커뮤니티">
+    <!-- 게시판 탭 -->
+    <div class="community-tabs" role="tablist" aria-label="게시판" aria-orientation="vertical" lang="en">
+      <button class="community-tabs__button" id="community-tab-notice" type="button" role="tab" aria-selected="true" aria-controls="community-notice">NOTICE</button>
+      <button class="community-tabs__button" id="community-tab-review" type="button" role="tab" aria-selected="false" aria-controls="community-review" tabindex="-1">REVIEW</button>
+      <button class="community-tabs__button" id="community-tab-qna" type="button" role="tab" aria-selected="false" aria-controls="community-qna" tabindex="-1">Q&amp;A</button>
+    </div>
+
+    <!-- NOTICE 공지사항 -->
+    <section class="community-panel community-notice" id="community-notice" role="tabpanel" aria-labelledby="community-tab-notice">
+      <details class="community-notice__item community-notice__item--featured">
+        <summary>MA:I 공식 온라인 스토어 오픈 안내</summary>
+        <div class="community-notice__copy">
+          <p>안녕하세요, MA:I입니다.</p>
+          <p>MA:I 공식 온라인 스토어가 오픈되었습니다.<br>
+            일상 속 다양한 스타일과 디자인을 만나보실 수 있도록 새로운 상품과 소식을 꾸준히 소개할 예정입니다.<br>
+            앞으로 MA:I에 많은 관심 부탁드립니다.<br>
+            감사합니다.</p>
+        </div>
+      </details>
+
+      <details class="community-notice__item community-notice__item--shipping">
+        <summary>배송 및 주문 안내</summary>
+        <div class="community-notice__copy">
+          <p>주문 및 배송 관련 안내사항을 확인해 주세요.</p>
+          <div>
+            <h3>배송 안내</h3>
+            <ul>
+              <li>배송 방법 : 택배</li>
+              <li>배송 지역 : 전국</li>
+              <li>배송비 : 3,000원 (50,000원 이상 구매 시 무료배송)</li>
+              <li>배송 기간 : 결제 완료 후 2~5일 소요 (주말 및 공휴일 제외)</li>
+            </ul>
+          </div>
+          <p>상품의 재고 상황 및 택배사 사정에 따라 배송이 지연될 수 있습니다. 제주 및 도서산간 지역은 추가 배송비가 발생할 수 있습니다.</p>
+          <div>
+            <h3>주문 안내</h3>
+            <ul>
+              <li>주문 및 결제 완료 후 상품 준비가 진행됩니다</li>
+              <li>주문 상태가 상품 준비 중인 경우에는 주문 취소가 어려울 수 있습니다.</li>
+              <li>상품 발송 이후에는 주문 취소가 불가하며, 상품 수령 후 교환 및 반품 절차를 이용해 주세요.</li>
+            </ul>
+          </div>
+          <p>상품의 재고 상황 및 택배사 사정에 따라 배송이 지연될 수 있습니다. 제주 및 도서산간 지역은 추가 배송비가 발생할 수 있습니다.</p>
+          <div>
+            <h3>배송 조회</h3>
+            <ul>
+              <li>상품 발송 후 주문 내역에서 배송 현황을 확인하실 수 있습니다.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>기타 안내</h3>
+            <ul>
+              <li>상품 및 배송 관련 문의는 Q&amp;A 게시판 또는 고객센터를 통해 문의해 주세요.</li>
+            </ul>
+          </div>
+          <p>감사합니다.</p>
+        </div>
+      </details>
+
+      <details class="community-notice__item">
+        <summary>교환 및 반품 안내</summary>
+        <div class="community-notice__copy">
+          <p>교환 및 반품을 원하시는 경우 아래 안내사항을 확인해 주세요.</p>
+          <div>
+            <h3>교환 및 반품 신청</h3>
+            <ul>
+              <li>상품 수령일로부터 7일 이내에 Q&amp;A 게시판 또는 고객센터를 통해 신청해 주세요.</li>
+              <li>상품 및 구성품이 처음 배송된 상태 그대로 유지되어야 합니다.</li>
+              <li>교환 및 반품 신청 시 주문자명, 주문번호, 신청 사유를 함께 남겨주세요.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>교환 및 반품 배송비</h3>
+            <ul>
+              <li>단순 변심에 의한 교환 및 반품의 경우 배송비는 고객 부담입니다.</li>
+              <li>상품 불량 또는 오배송의 경우 배송비는 MA:I에서 부담합니다.</li>
+              <li>부분 반품 시 무료배송 기준에 미달하는 경우 최초 배송비가 추가로 발생할 수 있습니다.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>교환 및 반품이 불가한 경우</h3>
+            <ul>
+              <li>상품 수령 후 7일이 경과한 경우</li>
+              <li>고객의 부주의로 상품이 훼손되거나 오염된 경우</li>
+              <li>착용 흔적, 세탁 또는 수선으로 상품의 가치가 훼손된 경우</li>
+              <li>상품의 택 및 구성품이 훼손되거나 분실된 경우</li>
+            </ul>
+          </div>
+          <div>
+            <h3>교환 및 반품 절차</h3>
+            <ul>
+              <li>Q&amp;A 게시판 또는 고객센터를 통해 교환 및 반품을 신청해 주세요.</li>
+              <li>안내에 따라 상품을 포장하여 반송해 주세요.</li>
+              <li>상품 회수 및 검수 후 교환 또는 환불이 진행됩니다.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>환불 안내</h3>
+            <ul>
+              <li>반품 상품의 검수가 완료되면 결제 수단에 따라 환불이 진행됩니다.</li>
+              <li>카드 결제의 경우 카드사 사정에 따라 환불 처리까지 추가 기간이 소요될 수 있습니다.</li>
+            </ul>
+          </div>
+          <p>기타 문의사항은 Q&amp;A 게시판 또는 고객센터를 이용해 주세요.</p>
+          <p>감사합니다.</p>
+        </div>
+      </details>
+
+      <details class="community-notice__item">
+        <summary>신상품 업데이트 안내</summary>
+        <div class="community-notice__copy">
+          <p>MA:I의 새로운 상품이 업데이트되었습니다.</p>
+          <p>일상 속에서 편안하게 착용할 수 있는 다양한 아이템을 만나보세요.</p>
+          <ul>
+            <li>신상품은 NEW ARRIVALS 메뉴에서 확인하실 수 있습니다.</li>
+            <li>상품별 상세 정보 및 색상은 각 상품 페이지에서 확인해 주세요.</li>
+            <li>상품은 재고 상황에 따라 조기 품절될 수 있습니다.</li>
+            <li>신상품 및 업데이트 관련 소식은 공식 온라인 스토어를 통해 확인하실 수 있습니다.</li>
+          </ul>
+          <p>앞으로도 MA:I에 많은 관심 부탁드립니다.</p>
+          <p>감사합니다.</p>
+        </div>
+      </details>
+
+      <details class="community-notice__item">
+        <summary>고객센터 운영 안내</summary>
+        <div class="community-notice__copy">
+          <p>상품 및 주문 관련 문의는 아래 고객센터 운영 안내를 확인해 주세요.</p>
+          <div>
+            <h3>1. 고객센터 운영 시간</h3>
+            <ul>
+              <li>운영 시간 : 평일 10:00 - 17:00</li>
+              <li>점심 시간 : 12:00 - 13:00</li>
+              <li>휴무일 : 주말 및 공휴일</li>
+            </ul>
+          </div>
+          <div>
+            <h3>2. 문의 방법</h3>
+            <ul>
+              <li>Q&amp;A 게시판을 통해 문의하실 수 있습니다.</li>
+              <li>상품 및 배송 관련 문의는 주문번호와 함께 남겨주시면 보다 빠른 확인이 가능합니다.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>3. 문의 답변 안내</h3>
+            <ul>
+              <li>문의는 접수 순서대로 순차적으로 답변해 드립니다.</li>
+              <li>운영 시간 외에 접수된 문의는 다음 영업일에 확인됩니다.</li>
+              <li>문의량이 많을 경우 답변이 지연될 수 있습니다.</li>
+            </ul>
+          </div>
+          <p>MA:I를 이용해 주셔서 감사합니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- REVIEW 상품 리뷰 -->
+    <section class="community-panel community-reviews" id="community-review" role="tabpanel" aria-labelledby="community-tab-review" tabindex="0" hidden>
+      <table class="community-table">
+        <thead>
+          <tr>
+            <th class="community-reviews__product" scope="col">상품정보</th>
+            <th class="community-reviews__title" scope="col">제목</th>
+            <th class="community-reviews__date" scope="col">작성일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="images/Long Sleeve – Charcoal.png" width="62" alt=""></td>
+            <td>
+              <p lang="en">Typography Long Sleeve – Charcoal</p>
+              <p>프린팅이 깔끔해서 마음에 들어요. 핏도 적당히 여유 있고 색...</p>
+            </td>
+            <td><time datetime="2026-12-02">2026-12-02</time><br>최******</td>
+          </tr>
+          <tr>
+            <td><img src="images/Pigment Zip-Up–Dusty Blue.png" width="71" alt=""></td>
+            <td>
+              <p lang="en">Pigment Washed Zip-Up Hoodie – Dusty Blue</p>
+              <p>색감이 진짜 예뻐요!! 빈티지한 느낌도 있고 흔하지 않은 색이라...</p>
+            </td>
+            <td><time datetime="2026-12-01">2026-12-01</time><br>하******</td>
+          </tr>
+          <tr>
+            <td><img src="images/pigment_ball_cap_charcoal.png" width="75" alt=""></td>
+            <td>
+              <p lang="en">Pigment Washed Ball Cap – Charcoal</p>
+              <p>모자 깊이가 적당해서 좋아요~</p>
+            </td>
+            <td><time datetime="2026-11-28">2026-11-28</time><br>이******</td>
+          </tr>
+          <tr>
+            <td><img src="images/Basic Zip-Up-Ivory.png" width="66" alt=""></td>
+            <td>
+              <p lang="en">Basic Zip-Up Hoodie – Ivory</p>
+              <p>아이보리 색상이라 고민했는데 실물이 훨씬 예쁘네요ㅎㅎ 너무 밝...</p>
+            </td>
+            <td><time datetime="2026-11-27">2026-11-27</time><br>유******</td>
+          </tr>
+          <tr>
+            <td><img src="images/pigment_tote_bag_blue.png" width="83" alt=""></td>
+            <td>
+              <p lang="en">Pigment Washed Mini Tote Bag – Blue</p>
+              <p>가방 크기가 생각보다 넉넉해서 좋음! 휴대폰이랑 지갑, 파우치 넣...</p>
+            </td>
+            <td><time datetime="2026-11-24">2026-11-24</time><br>임******</td>
+          </tr>
+          <tr>
+            <td><img src="images/metal_knit_beanie_brown.png" width="75" alt=""></td>
+            <td>
+              <p lang="en">Metal Knit Beanie – Brown</p>
+              <p>색상도 차분하고 메탈 로고가 은근히 포인트가 되네요. 겨울에 자주...</p>
+            </td>
+            <td><time datetime="2026-11-21">2026-11-21</time><br>장******</td>
+          </tr>
+          <tr>
+            <td><img src="images/basic_zip_up_navy.png" width="62" alt=""></td>
+            <td>
+              <p lang="en">Basic Zip-Up Hoodie – Navy</p>
+              <p>남자친구랑 같이 편하게 입을 후드집업 찾다가 구매했어요. 심플하...</p>
+            </td>
+            <td><time datetime="2026-11-20">2026-11-20</time><br>이******</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="community-pages" role="group" aria-label="리뷰 페이지">
+        <span class="community-pages__arrow community-pages__arrow--previous" aria-hidden="true"></span>
+        <span aria-current="page">1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+        <span class="community-pages__arrow community-pages__arrow--next" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Q&A 문의 -->
+    <section class="community-panel community-qna" id="community-qna" role="tabpanel" aria-labelledby="community-tab-qna" tabindex="0" hidden>
+      <table class="community-table">
+        <thead>
+          <tr>
+            <th scope="col">제목</th>
+            <th class="community-qna__date" scope="col">작성일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-12-03">2026-12-03</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-12-01">2026-12-01</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-11-30">2026-11-30</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-11-29">2026-11-29</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-11-25">2026-11-25</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-11-21">2026-11-21</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-11-21">2026-11-21</time></td>
+          </tr>
+          <tr>
+            <td><span class="community-qna__lock" aria-hidden="true"></span>비밀글로 작성된 문의입니다.</td>
+            <td><time datetime="2026-11-20">2026-11-20</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="community-pages" role="group" aria-label="문의 페이지">
+        <span class="community-pages__arrow community-pages__arrow--previous" aria-hidden="true"></span>
+        <span aria-current="page">1</span>
+        <span>2</span>
+        <span>3</span>
+        <span class="community-pages__arrow community-pages__arrow--next" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 공통 푸터 및 맨 위로 이동 -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="#top" data-footer-back-to-top aria-label="MA:I 페이지 맨 위로">
+        <img src="images/logo.svg" width="231" height="97" alt="">
+      </a>
+
+      <div class="site-footer__company" aria-label="회사 정보">
+        <p>MA:I COMPANY COMPANY NO. 123-45-67890</p>
+        <p>CEO SOMIN PARK NETWORK NO. 2027-부산중구-0107</p>
+        <p>ADD 부산광역시 중구 중앙대로 26 다원중앙타워 빌딩 10층</p>
+        <p>CPO SOMIN PARK (mai@naver.com)</p>
+      </div>
+
+      <nav class="site-footer__links" aria-label="소셜 미디어">
+        <ul>
+          <li><a href="#">INSTAGRAM</a></li>
+          <li><a href="#">KAKAO</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__links" aria-label="이용 안내">
+        <ul>
+          <li><a href="#">GUIDE</a></li>
+          <li><a href="#">AGREEMENT</a></li>
+          <li><a href="#">PRIVACY</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

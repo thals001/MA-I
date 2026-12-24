@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MA:I</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+  <!-- PRELOADER 초기 표시 -->
+  <script>
+    // 메인페이지가 그려지기 전에 프리로더를 표시한다.
+    (function showInitialPreloader() {
+      const root = document.documentElement;
+      root.classList.add('is-preloading');
+      const fallbackTimer = window.setTimeout(releaseInitialPreloader, 3000);
+      window.addEventListener('pagehide', releaseInitialPreloader, { once: true });
+
+      // 메인 스크립트가 로드되지 않거나 페이지를 떠나면 초기 프리로더를 닫는다.
+      function releaseInitialPreloader() {
+        window.clearTimeout(fallbackTimer);
+        root.classList.remove('is-preloading');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="main-page">
+  <!-- PRELOADER -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__mark">
+      <img src="images/logo_preloader.svg" width="136" height="56" alt="" fetchpriority="high">
+    </div>
+  </div>
+
+  <!-- 공통 헤더 -->
+  <header class="site-header" data-site-header>
+    <button class="main-menu-toggle" type="button" aria-label="메뉴" disabled>
+      <span aria-hidden="true"></span>
+    </button>
+    <a class="site-header__logo" href="index.html" aria-label="MA:I 홈">
+      <img src="images/header_logo.svg" alt="" width="150" height="62">
+    </a>
+
+    <nav class="site-header__nav" aria-label="주 메뉴">
+      <ul class="site-header__menu">
+        <li><a href="sub2.html">SHOP</a></li>
+        <li><a href="sub1.html">ABOUT</a></li>
+        <li><a href="sub3.html">LOOKBOOK</a></li>
+        <li><a href="sub4.html">COMMUNITY</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-header__actions" aria-label="계정 및 쇼핑 도구">
+      <a href="account.html" aria-label="계정"><img src="images/user_icon.svg" alt="" width="30" height="30"></a>
+      <a href="cart.html" aria-label="장바구니"><img class="site-header__icon--cart" src="images/cart_icon.svg" alt="" width="30" height="30"></a>
+      <a href="search.html" aria-label="검색"><img class="site-header__icon--search" src="images/search_icon.svg" alt="" width="30" height="30"></a>
+    </nav>
+  </header>
+
+  <!-- 메인배너 -->
+  <main>
+    <div class="main-banner">
+      <picture>
+        <source media="(max-width: 1024px)" srcset="images/banner-responsive.jpg" width="1536" height="3348">
+        <img class="main-banner__image" src="images/banner.jpg" width="1920" height="1000" alt="회색 벽 앞에서 비니와 데님 스커트를 연출한 MA:I 룩북" fetchpriority="high">
+      </picture>
+    </div>
+
+    <!-- 섹션 1 신상품 -->
+    <section class="new-arrivals" aria-labelledby="new-arrivals-title">
+      <h2 class="new-arrivals__title font-en" id="new-arrivals-title" lang="en">NEW ARRIVAL</h2>
+      <ul class="new-arrivals__list">
+        <li class="new-arrivals__product">
+          <img class="new-arrivals__image" src="images/Pigment Zip-Up–Dusty Blue.png" width="480" height="675" alt="피그먼트 집업 더스티 블루" loading="lazy">
+          <button class="new-arrivals__favorite product-favorite" type="button" aria-label="피그먼트 집업 더스티 블루 찜" aria-pressed="false">
+            <img src="images/heart_icon.svg" width="24" height="21" alt="">
+          </button>
+        </li>
+        <li class="new-arrivals__product">
+          <img class="new-arrivals__image" src="images/Symbol Long Sleeve–Lilac Gray.png" width="480" height="675" alt="심볼 롱슬리브 라일락 그레이" loading="lazy">
+          <button class="new-arrivals__favorite product-favorite" type="button" aria-label="심볼 롱슬리브 라일락 그레이 찜" aria-pressed="false">
+            <img src="images/heart_icon.svg" width="24" height="21" alt="">
+          </button>
+        </li>
+        <li class="new-arrivals__product">
+          <img class="new-arrivals__image" src="images/Pigment Shoulder Bag – Blue.png" width="480" height="675" alt="피그먼트 숄더백 블루" loading="lazy">
+          <button class="new-arrivals__favorite product-favorite" type="button" aria-label="피그먼트 숄더백 블루 찜" aria-pressed="false">
+            <img src="images/heart_icon.svg" width="24" height="21" alt="">
+          </button>
+        </li>
+        <li class="new-arrivals__product">
+          <img class="new-arrivals__image" src="images/Metal Knit Beanie – Ivory.png" width="480" height="675" alt="메탈 니트 비니 아이보리" loading="lazy">
+          <button class="new-arrivals__favorite product-favorite" type="button" aria-label="메탈 니트 비니 아이보리 찜" aria-pressed="false">
+            <img src="images/heart_icon.svg" width="24" height="21" alt="">
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 섹션 2 베스트 상품 -->
+    <section class="best-items" aria-labelledby="best-items-title">
+      <div class="best-items__media">
+        <video class="best-items__video" poster="images/best-items-poster.jpg" width="660" height="1120" autoplay loop muted playsinline aria-label="MA:I 베스트 상품 룩북"></video>
+      </div>
+      <div class="best-items__catalog">
+        <h2 class="best-items__title font-en" id="best-items-title" lang="en">BEST ITEM</h2>
+        <ul class="best-items__list">
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Long Sleeve – Charcoal.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best1.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Typography Long Sleeve – Charcoal 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Typography Long Sleeve – Charcoal</h3>
+            <p class="best-items__price">KRW 45,900</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Long Sleeve–Khaki.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best2.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Typography Long Sleeve – Khaki 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Typography Long Sleeve – Khaki</h3>
+            <p class="best-items__price">KRW 45,900</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Basic Zip-Up-Ivory.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best3.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Basic Zip-Up Hoodie – Ivory 찜" aria-pressed="false" data-favorite-model-dark-at="(max-width: 1080px)">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Basic Zip-Up Hoodie – Ivory</h3>
+            <p class="best-items__price">KRW 65,000</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Pigment Zip-Up–Dusty Lavender.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best4.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie – Dusty Lavender 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Pigment Washed Zip-Up Hoodie – Dusty Lavender</h3>
+            <p class="best-items__price">KRW 78,000</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Pigment Zip-Up–Gray.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best5.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Pigment Washed Zip-Up Hoodie – Dusty Gray 찜" aria-pressed="false" data-favorite-model-dark-at="all">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Pigment Washed Zip-Up Hoodie – Dusty Gray</h3>
+            <p class="best-items__price">KRW 78,000</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Symbol Long Sleeve–Steel Blue.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best6.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Symbol Long Sleeve – Steel Blue 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Symbol Long Sleeve – Steel Blue</h3>
+            <p class="best-items__price">KRW 56,900</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Jacquard Beanie-White.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best7.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Jacquard Beanie – White 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Jacquard Beanie – White</h3>
+            <p class="best-items__price">KRW 39,000</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Pigment Ball Cap-Dusty Pink.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best8.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Pigment Washed Ball Cap – Dusty Pink 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Pigment Washed Ball Cap – Dusty Pink</h3>
+            <p class="best-items__price">KRW 49,000</p>
+          </li>
+          <li class="best-items__product">
+            <div class="best-items__visual">
+              <img class="best-items__image" src="images/Pigment Tote Bag – Charcoal.png" width="309" height="399" alt="" loading="lazy">
+              <img class="best-items__model-image" src="images/main_best9.jpg" width="309" height="399" alt="" loading="lazy">
+              <button class="best-items__favorite product-favorite" type="button" aria-label="Pigment Washed Mini Tote Bag – Charcoal 찜" aria-pressed="false">
+                <img src="images/heart_icon.svg" width="16" height="14" alt="">
+              </button>
+            </div>
+            <h3 class="best-items__name" lang="en">Pigment Washed Mini Tote Bag – Charcoal</h3>
+            <p class="best-items__price">KRW 74,000</p>
+          </li>
+        </ul>
+        <div class="best-items__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 섹션 3 룩북 -->
+    <section class="lookbook" aria-label="룩북">
+      <div class="lookbook__controls font-en" role="group" aria-label="룩북 선택">
+        <button class="lookbook__button" type="button" aria-controls="lookbook-image-01" aria-pressed="true">F/W 01</button>
+        <button class="lookbook__button" type="button" aria-controls="lookbook-image-02" aria-pressed="false">F/W 02</button>
+        <button class="lookbook__button" type="button" aria-controls="lookbook-image-03" aria-pressed="false">F/W 03</button>
+      </div>
+      <div class="lookbook__gallery">
+        <img class="lookbook__image" id="lookbook-image-01" src="images/lookbook_1.jpg" width="1230" height="686" alt="지하철 좌석에서 신문을 펼친 두 모델" aria-hidden="false" loading="lazy">
+        <img class="lookbook__image" id="lookbook-image-02" src="images/lookbook_2.jpg" width="1230" height="686" alt="지하철 통로에서 집업과 비니를 연출한 두 모델" aria-hidden="true" loading="lazy">
+        <img class="lookbook__image" id="lookbook-image-03" src="images/lookbook3.jpg" width="1230" height="686" alt="지하철 승강장에서 후드 집업을 연출한 두 모델" aria-hidden="true" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 섹션 4 스타일링 -->
+    <section class="styling" aria-label="스타일링">
+      <div class="styling__viewport">
+        <ul class="styling__track">
+          <li class="styling__card">
+            <video class="styling__video" muted loop playsinline preload="none" aria-label="스타일링 영상 1"></video>
+          </li>
+          <li class="styling__card">
+            <video class="styling__video" muted loop playsinline preload="none" aria-label="스타일링 영상 2"></video>
+          </li>
+          <li class="styling__card">
+            <video class="styling__video" muted loop playsinline preload="none" aria-label="스타일링 영상 3"></video>
+          </li>
+          <li class="styling__card">
+            <video class="styling__video" muted loop playsinline preload="none" aria-label="스타일링 영상 4"></video>
+          </li>
+          <li class="styling__card">
+            <video class="styling__video" muted loop playsinline preload="none" aria-label="스타일링 영상 5"></video>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="#top" data-footer-back-to-top aria-label="MA:I 페이지 맨 위로">
+        <img src="images/logo.svg" width="231" height="97" alt="">
+      </a>
+
+      <div class="site-footer__company" aria-label="회사 정보">
+        <p>MA:I COMPANY COMPANY NO. 123-45-67890</p>
+        <p>CEO SOMIN PARK NETWORK NO. 2027-부산중구-0107</p>
+        <p>ADD 부산광역시 중구 중앙대로 26 다원중앙타워 빌딩 10층</p>
+        <p>CPO SOMIN PARK (mai@naver.com)</p>
+      </div>
+
+      <nav class="site-footer__links site-footer__links--social" aria-label="소셜 미디어">
+        <ul>
+          <li><a href="#">INSTAGRAM</a></li>
+          <li><a href="#">KAKAO</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__links site-footer__links--policies" aria-label="이용 안내">
+        <ul>
+          <li><a href="#">GUIDE</a></li>
+          <li><a href="#">AGREEMENT</a></li>
+          <li><a href="#">PRIVACY</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

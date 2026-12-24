@@ -1,0 +1,268 @@
+:root {
+  --page-background-color: #FFFFFF;
+  --brand-main-color: #8499AC;
+  --header-text-color: #1F2530;
+  --best-section-left-background-color: #717D89;
+  --lookbook-section-background-color: #D7E0E9;
+  --lookbook-button-text-color: #65798B;
+  --lookbook-button-hover-color: #465B70;
+  --lookbook-button-active-color: #263B4D;
+  --styling-card-background-color: #9C9C9C;
+  --styling-play-icon-color: #D9D9D9;
+  --footer-text-color: #000000;
+  --border-color: #333333;
+}
+
+/* 헤더 미리보기 */
+.header-preview {
+  min-height: 200vh;
+  background: var(--page-background-color) url("../images/banner.jpg") center top / 100% auto no-repeat;
+}
+
+/* 공통 헤더 (PC 시안 기준) */
+.site-header {
+  --header-height: 5.625rem;
+  --header-compact-height: 5rem;
+  --header-logo-width: 9.375rem;
+  --header-menu-gap: clamp(1rem, 4vw - 2rem, 2.5rem);
+  --header-menu-font-size: 1rem;
+  --header-actions-gap: 1.25rem;
+  --header-icon-width: 1.875rem;
+
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  height: var(--header-height);
+  padding-inline: 4rem;
+  color: var(--header-text-color);
+  transition: height 240ms ease;
+}
+
+.site-header.is-scrolled {
+  height: var(--header-compact-height);
+}
+
+.site-header__logo {
+  --header-default-logo-width: calc(var(--header-logo-width) * 0.85);
+
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--header-default-logo-width);
+  transition: width 240ms ease;
+}
+
+.site-header.is-scrolled .site-header__logo {
+  width: calc(var(--header-default-logo-width) * 0.8);
+}
+
+.site-header__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 228.4 / 93.73;
+}
+
+.site-header__nav {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.site-header__menu,
+.site-header__actions {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__menu {
+  gap: var(--header-menu-gap);
+  font-size: var(--header-menu-font-size);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.site-header__actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  gap: var(--header-actions-gap);
+}
+
+.site-header__actions img {
+  display: block;
+  width: var(--header-icon-width);
+  height: auto;
+}
+
+/* SVG 내부 여백을 보정해 아이콘의 보이는 중심 높이를 맞춘다. */
+.site-header__icon--cart {
+  transform: translateY(-10%);
+}
+
+.site-header__icon--search {
+  transform: translateY(5.5%);
+}
+
+.site-header a:focus-visible {
+  outline: 2px solid var(--header-text-color);
+  outline-offset: 0.25rem;
+}
+
+/* 태블릿 헤더 */
+@media (max-width: 1024px) {
+  .site-header {
+    --header-height: 5rem;
+    --header-compact-height: 4.375rem;
+    --header-logo-width: clamp(6.25rem, 12vw, 7.5rem);
+    --header-menu-gap: clamp(0.375rem, 1.25vw, 1.5rem);
+    --header-menu-font-size: clamp(0.6875rem, 1.5vw, 0.8125rem);
+    --header-actions-gap: 0.625rem;
+
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+}
+
+/* 모바일 헤더 임시 배치 (모바일 시안 적용 전까지 공통 메뉴 사용) */
+@media (max-width: 600px) {
+  .site-header {
+    --header-height: 6.25rem;
+    --header-compact-height: 5.25rem;
+    --header-logo-width: 6.25rem;
+    --header-menu-gap: clamp(0.5rem, 4vw, 1.5rem);
+    --header-menu-font-size: 0.8125rem;
+    --header-actions-gap: 0.25rem;
+    --header-icon-width: 1.375rem;
+
+    grid-template-rows: minmax(0, 1fr) 2rem;
+  }
+
+  .site-header__nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+}
+
+/* 상품 찜 버튼 */
+.product-favorite {
+  --favorite-base-color: var(--footer-text-color);
+  --favorite-model-color: var(--footer-text-color);
+
+  display: inline-grid;
+  grid-template: max-content / max-content;
+  place-content: center;
+}
+
+.product-favorite[data-favorite-base-dark] {
+  --favorite-base-color: var(--page-background-color);
+}
+
+.product-favorite[data-favorite-model-dark] {
+  --favorite-model-color: var(--page-background-color);
+}
+
+.product-favorite__icon {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.product-favorite img {
+  display: block;
+}
+
+.product-favorite__icon > img {
+  visibility: hidden;
+}
+
+.product-favorite__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--favorite-base-color);
+  fill: currentColor;
+  stroke: none;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.product-favorite__fill {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.product-favorite[aria-pressed="true"] .product-favorite__fill {
+  opacity: 1;
+}
+
+/* 마우스 포인터의 찜 버튼 호버 */
+@media (width > 600px) and (hover: hover) and (pointer: fine) {
+  .product-favorite:hover .product-favorite__fill {
+    opacity: 1;
+  }
+}
+
+/* 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header__logo,
+  .product-favorite__svg,
+  .product-favorite__fill {
+    transition: none;
+  }
+}
+
+/* 공통 푸터 */
+.site-footer {
+  padding: clamp(4rem, 6.354167vw, 7.625rem) 5vw clamp(3.5rem, 5.729167vw, 6.875rem);
+  color: var(--footer-text-color);
+  background-color: var(--page-background-color);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 32fr 35fr 15.13fr 17.87fr;
+  align-items: start;
+  max-width: 93.375rem;
+  margin-inline: auto;
+}
+
+.site-footer__logo {
+  justify-self: start;
+  width: clamp(8rem, 12.03125vw, 14.4375rem);
+}
+
+.site-footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-footer__company,
+.site-footer__links {
+  padding-block-start: 0.375rem;
+}
+
+.site-footer__company {
+  text-align: center;
+  cursor: auto;
+}
+
+.site-footer__links {
+  text-align: right;
+}
+
+.site-footer a {
+  cursor: pointer;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--footer-text-color);
+  outline-offset: 2px;
+}

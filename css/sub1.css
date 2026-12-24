@@ -1,0 +1,428 @@
+/* 서브페이지 기본 레이아웃 */
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* 어바웃 비주얼 */
+.about-visual {
+  margin-block-start: 6.25rem;
+  padding-block: 5.4375rem 7.1875rem;
+  background-color: var(--page-background-color);
+}
+
+.about-visual::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 0.125rem;
+  margin-inline: auto;
+  background-color: var(--footer-text-color);
+}
+
+.about-visual__intro,
+.about-visual__media {
+  width: min(calc(100% - 8rem), 77.625rem);
+  margin-inline: auto;
+}
+
+.about-visual__intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-block-start: 14.625rem;
+}
+
+.about-visual__title {
+  color: var(--border-color);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.about-visual__slogan {
+  color: var(--footer-text-color);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  text-align: right;
+}
+
+.about-visual__slogan-en {
+  margin-block-end: 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.about-visual__media {
+  position: relative;
+  isolation: isolate;
+  margin-block-start: 10rem;
+}
+
+.about-visual__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/about_bg_logo.png") center / min(100%, 74.875rem) auto no-repeat;
+}
+
+.about-visual__image {
+  position: relative;
+  display: block;
+  width: min(100%, 32.375rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+/* 어바웃 비주얼 등장 모션 */
+@media (prefers-reduced-motion: no-preference) {
+  .about-visual.is-entering::before {
+    --about-visual-enter-y: -1.5rem;
+
+    animation: about-visual-enter 1.5s ease-in-out both;
+  }
+
+  .about-visual.is-entering .about-visual__title {
+    --about-visual-enter-x: -2rem;
+  }
+
+  .about-visual.is-entering .about-visual__slogan {
+    --about-visual-enter-x: 2rem;
+  }
+
+  .about-visual.is-entering .about-visual__title,
+  .about-visual.is-entering .about-visual__slogan {
+    animation: about-visual-enter 1s ease-in-out 0.5s both;
+  }
+
+  .about-visual.is-entering .about-visual__image {
+    --about-visual-enter-y: 1.875rem;
+
+    animation: about-visual-enter 1.2s ease-in-out 1s both;
+  }
+
+  .about-visual.is-entering .about-visual__media::before {
+    animation: about-visual-fade-in 1.5s ease-in-out 1.5s both;
+  }
+
+  @keyframes about-visual-enter {
+    from {
+      opacity: 0;
+      transform: translate(var(--about-visual-enter-x, 0px), var(--about-visual-enter-y, 0px));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes about-visual-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* 브랜드 스토리 */
+.brand-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 39.6164%);
+  align-items: start;
+  column-gap: 3rem;
+  width: min(calc(100% - 8rem), 94.5rem);
+  margin-inline: auto;
+  padding-block: 7.25rem 3.6875rem;
+  background-color: var(--page-background-color);
+}
+
+.brand-story__intro {
+  padding-block-start: 5.125rem;
+}
+
+.brand-story__title {
+  color: var(--border-color);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.brand-story__title span {
+  display: block;
+  padding-inline-start: min(30%, 15.3125rem);
+}
+
+.brand-story__description {
+  margin-block-start: 4.25rem;
+  color: var(--footer-text-color);
+  font-size: 1rem;
+  line-height: 1.375;
+}
+
+.brand-story__portrait,
+.brand-story__group {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.brand-story__portrait {
+  margin-block-start: 9.375rem;
+}
+
+/* 브랜드 스토리 등장 모션 */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-story .is-awaiting-reveal {
+    opacity: 0;
+  }
+
+  .brand-story__copy.is-revealed {
+    animation: brand-story-fade-in 0.8s ease-out both;
+  }
+
+  :is(.brand-story__portrait, .brand-story__group).is-revealed {
+    animation: brand-story-fade-in 1.2s ease-out both;
+  }
+
+  @keyframes brand-story-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* 브랜드 아이덴티티 */
+.brand-identity {
+  position: relative;
+  isolation: isolate;
+  padding-block: 3.125rem 15.0625rem;
+  background-color: var(--page-background-color);
+}
+
+.brand-identity__symbol {
+  /* GIF 내부의 흰 여백을 감안해 실제 심볼 위치를 맞춘다. */
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 8.625rem;
+  inset-inline: 0 1.75rem;
+  display: block;
+  width: min(calc(100% - 1.75rem), 60rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+}
+
+.brand-identity__symbol img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand-identity__symbol-trigger {
+  /* GIF의 흰 여백을 제외한 심볼 영역을 관찰한다. */
+  position: absolute;
+  inset: 25.9% 24.7% 25.6% 25.4%;
+  pointer-events: none;
+}
+
+.brand-identity__copy {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 8rem), 94.5rem);
+  margin-inline: auto;
+  padding-inline-end: 3.75rem;
+}
+
+.brand-identity__heading,
+.brand-identity__tagline {
+  color: var(--border-color);
+  font-size: 2.8125rem;
+  font-weight: 700;
+  line-height: 3.4375rem;
+}
+
+.brand-identity__heading {
+  text-align: right;
+}
+
+.brand-identity__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36.0882%);
+  align-items: center;
+  column-gap: 2rem;
+  min-block-size: 3.8125rem;
+  margin-block-start: 31.5rem;
+}
+
+.brand-identity__description {
+  color: var(--footer-text-color);
+  font-size: 1rem;
+  line-height: 1.375;
+}
+
+/* 브랜드 아이덴티티 등장 모션 */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-identity .is-awaiting-reveal {
+    opacity: 0;
+  }
+
+  .brand-identity .is-revealed {
+    animation: brand-identity-fade-in 1.2s ease-out both;
+  }
+
+  .brand-identity__heading.is-revealed {
+    --brand-identity-enter-x: 2rem;
+
+    animation-name: brand-identity-slide-in;
+  }
+
+  .brand-identity__details.is-revealed {
+    --brand-identity-enter-y: 1.25rem;
+
+    animation-name: brand-identity-slide-in;
+  }
+
+  @keyframes brand-identity-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes brand-identity-slide-in {
+    from {
+      opacity: 0;
+      transform: translate(var(--brand-identity-enter-x, 0px), var(--brand-identity-enter-y, 0px));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* 브랜드 디테일 */
+.brand-detail {
+  --brand-detail-unit: min(100cqw / 1280, 100cqh / 988, 0.0625rem);
+  --brand-detail-top-clearance: 3.75rem;
+
+  position: relative;
+  isolation: isolate;
+  block-size: 100vh;
+  block-size: 100dvh;
+  container-type: size;
+  overflow: clip;
+  background-color: var(--brand-main-color);
+  color: var(--page-background-color);
+}
+
+/* 브랜드 디테일과 푸터 사이 여백 */
+main:has(> .brand-detail:last-child)::after {
+  content: "";
+  display: block;
+  block-size: min(6.25vw, 7.5rem);
+  background-color: var(--page-background-color);
+}
+
+.brand-detail__marquee {
+  --brand-detail-marquee-gap: clamp(2rem, 4cqw, 5rem);
+  --brand-detail-marquee-distance: calc(100cqw + var(--brand-detail-marquee-gap));
+
+  position: absolute;
+  z-index: 0;
+  inset-inline-start: 0;
+  inset-block-end: var(--brand-detail-title-bottom, -0.15em);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100cqw;
+  column-gap: var(--brand-detail-marquee-gap);
+  font-size: calc(304 * var(--brand-detail-unit));
+}
+
+.brand-detail__title {
+  width: max-content;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: left center;
+  transform: translateX(var(--brand-detail-title-offset, 0px)) scaleX(var(--brand-detail-title-scale, 0.56));
+}
+
+.brand-detail__embroidery,
+.brand-detail__portrait,
+.brand-detail__typography {
+  position: absolute;
+  z-index: 1;
+}
+
+.brand-detail__embroidery,
+.brand-detail__typography {
+  width: calc(256 * var(--brand-detail-unit));
+}
+
+.brand-detail__embroidery {
+  inset-block-start: max(
+    min(var(--brand-detail-top-clearance), 20cqh),
+    calc(61 * var(--brand-detail-unit) + (100cqh - 988 * var(--brand-detail-unit)) * 0.3)
+  );
+  inset-inline-start: min(4.21875vw, 5.0625rem);
+}
+
+.brand-detail__portrait {
+  inset-block-end: calc(150 * var(--brand-detail-unit));
+  inset-inline: 0;
+  width: calc(460 * var(--brand-detail-unit));
+  margin-inline: auto;
+}
+
+.brand-detail__typography {
+  inset-block-end: calc(300 * var(--brand-detail-unit));
+  inset-inline-end: min(3.697917vw, 4.4375rem);
+}
+
+.brand-detail img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.brand-detail__caption {
+  font-size: clamp(min(0.625rem, 3cqw), calc(16 * var(--brand-detail-unit)), 1rem);
+  font-weight: 500;
+  line-height: 1.375;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.brand-detail__embroidery .brand-detail__caption {
+  margin-block-start: calc(14 * var(--brand-detail-unit));
+}
+
+.brand-detail__typography .brand-detail__caption {
+  position: absolute;
+  inset-block-end: calc(100% + 12 * var(--brand-detail-unit));
+  inset-inline-end: 0;
+}
+
+/* 브랜드 디테일 타이포그래피 마퀴 */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-detail__marquee.is-scrolling {
+    animation: brand-detail-marquee var(--brand-detail-marquee-duration) linear infinite;
+  }
+
+  @keyframes brand-detail-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--brand-detail-marquee-distance))); }
+  }
+}
+
+/* 모바일 브랜드 디테일 */
+@media (max-width: 600px) {
+  .brand-detail {
+    --brand-detail-top-clearance: 5.25rem;
+  }
+}
