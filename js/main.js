@@ -322,6 +322,14 @@ if (stylingViewport) {
   const autoScrollSpeed = 25; // 초당 이동 거리(px)
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const stylingTouchScreen = window.matchMedia('(max-width: 1024px)');
+  const stylingVideo = document.createElement('video');
+  stylingVideo.className = 'styling__video';
+  stylingVideo.muted = true;
+  stylingVideo.defaultMuted = true;
+  stylingVideo.loop = true;
+  stylingVideo.playsInline = true;
+  stylingVideo.preload = 'none';
+  stylingVideo.setAttribute('aria-hidden', 'true');
   let cycleWidth = 0;
   let phase = 0;
   let dragPointer = null;
@@ -361,7 +369,7 @@ if (stylingViewport) {
 
   // 자동 이동을 일시 정지하거나 현재 위치에서 이어간다.
   function updateStylingAutoScroll() {
-    const canMove = viewportVisible && cycleWidth > 0 && dragPointer === null && !touchPreview
+    const canMove = viewportVisible && cycleWidth > 0 && dragPointer === null && !touchPreview && !stylingPreview
       && !mouseOverViewport && !document.hidden && !reducedMotion.matches;
 
     if (canMove && autoScrollFrame === null) {
@@ -378,13 +386,14 @@ if (stylingViewport) {
     if (event.pointerType !== 'mouse') return;
 
     mouseOverViewport = event.type === 'pointerenter';
+    if (!mouseOverViewport && !touchPreview) stopStylingPreview();
     updateStylingAutoScroll();
   }
 
   // 화면에 스타일링 영역이 보이는 동안에만 자동 이동을 진행한다.
   function updateStylingVisibility([entry]) {
     viewportVisible = entry.isIntersecting;
-    if (!viewportVisible && touchPreview) {
+    if (!viewportVisible) {
       touchPreview = null;
       stopStylingPreview();
     }
@@ -402,48 +411,67 @@ if (stylingViewport) {
   function stopStylingPreview() {
     if (!stylingPreview) return;
 
-    const { card, timer, video } = stylingPreview;
+    const { card, timer, started } = stylingPreview;
     stylingPreview = null;
     window.clearTimeout(timer);
     card.classList.remove('is-preview-active');
-    if (!video) return;
-
-    video.pause();
-    if (video.readyState > 0) video.currentTime = 0;
+    if (started) {
+      stylingVideo.pause();
+      if (stylingVideo.readyState > 0) stylingVideo.currentTime = 0;
+    }
+    updateStylingAutoScroll();
   }
 
-  // 대기 시간이 지나면 아이콘을 페이드아웃하고 연결된 영상을 재생한다.
-  function startStylingPreview(preview) {
+  // 연결된 영상의 재생이 실패하면 썸네일을 복원하고 이동 상태를 갱신한다.
+  function failStylingPreview() {
+    touchPreview = null;
+    stopStylingPreview();
+    updateStylingAutoScroll();
+  }
+
+  // 한 개의 영상 요소만 사용해 선택된 카드의 영상을 재생하고 준비된 화면을 노출한다.
+  async function startStylingPreview(preview) {
     if (stylingPreview !== preview || dragPointer !== null) return;
 
     const { card } = preview;
-    card.classList.add('is-preview-active');
-    const video = card.querySelector('video');
-    if (!video || !(video.getAttribute('src') || video.querySelector('source[src]'))) return;
+    preview.started = true;
+    stylingVideo.classList.add('is-loading');
+    card.append(stylingVideo);
+    const source = card.dataset.videoSrc;
+    if (stylingVideo.getAttribute('src') !== source) stylingVideo.src = source;
+    stylingVideo.muted = true;
 
-    preview.video = video;
-    video.muted = true;
-    // 재생이 실패하면 해당 영상의 재생 상태만 정리한다.
-    video.play().catch(() => {
-      preview.video = null;
-    });
+    try {
+      await stylingVideo.play();
+    } catch {
+      if (stylingPreview === preview) failStylingPreview();
+      return;
+    }
+
+    if (stylingPreview !== preview) return;
+    stylingVideo.classList.remove('is-loading');
+    card.classList.add('is-preview-active');
   }
 
   // 같은 카드에 머무른 시간을 기준으로 미리보기를 예약한다.
-  function scheduleStylingPreview(card) {
+  function scheduleStylingPreview(card, delay = 500) {
     if (dragPointer !== null || stylingPreview?.card === card) return;
 
     stopStylingPreview();
     if (!card) return;
 
-    const preview = { card, timer: 0, video: null };
+    const preview = { card, timer: 0, started: false };
     stylingPreview = preview;
-    preview.timer = window.setTimeout(startStylingPreview, 500, preview);
+    updateStylingAutoScroll();
+    if (delay) preview.timer = window.setTimeout(startStylingPreview, delay, preview);
+    else startStylingPreview(preview);
   }
 
   // 카드에 마우스가 들어오거나 카드 사이 여백으로 이동할 때 호버 대상을 갱신한다.
   function handleStylingHover(event) {
-    if (event.pointerType === 'mouse') scheduleStylingPreview(event.target.closest('.styling__card'));
+    if (event.pointerType !== 'mouse') return;
+    touchPreview = null;
+    scheduleStylingPreview(event.target.closest('.styling__card'));
   }
 
   // 마우스 드래그나 작은 화면의 스와이프를 시작하고 영상 재생을 멈춘다.
@@ -493,9 +521,9 @@ if (stylingViewport) {
     if (touch && event.type === 'pointerup' && !touch.moved) {
       const card = document.elementFromPoint(event.clientX, event.clientY)?.closest('.styling__card');
       if (card && stylingViewport.contains(card) && card !== touch.previousPreview
-        && card.querySelector('video[src], video source[src]')) {
+        && card.dataset.videoSrc) {
         touchPreview = card;
-        scheduleStylingPreview(card);
+        scheduleStylingPreview(card, 0);
       }
     }
     updateStylingAutoScroll();
@@ -523,7 +551,7 @@ if (stylingViewport) {
   stylingViewport.addEventListener('pointerenter', updateStylingAutoHover);
   stylingViewport.addEventListener('pointerleave', updateStylingAutoHover);
   stylingViewport.addEventListener('pointerover', handleStylingHover);
-  stylingViewport.addEventListener('pointerleave', stopStylingPreview);
+  stylingVideo.addEventListener('error', failStylingPreview);
   stylingViewport.addEventListener('pointerdown', startStylingDrag);
   stylingViewport.addEventListener('pointermove', moveStylingDrag);
   stylingViewport.addEventListener('pointerup', endStylingDrag);

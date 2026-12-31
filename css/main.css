@@ -319,7 +319,7 @@
     flex: none;
     width: auto;
     height: 100%;
-    aspect-ratio: auto 660 / 1120;
+    aspect-ratio: 660 / 1120;
   }
 
   .best-items__catalog {
@@ -729,10 +729,11 @@
 
 /* 섹션 4 스타일링 */
 .styling {
-  --styling-play-scale: 0.85;
+  --styling-play-width: 20%;
+  --styling-triangle-width: 7.142857%;
   --styling-play-angle: -18deg;
 
-  padding-block: 11.041667% 6.354167%;
+  padding-block: 10.677083% 10.885417%;
   background-color: var(--page-background-color);
 }
 
@@ -754,9 +755,9 @@
 
 .styling__card {
   position: relative;
-  flex: 0 0 18.645833%;
+  flex: 0 0 23.333333%;
   min-inline-size: 0;
-  aspect-ratio: 358 / 568;
+  aspect-ratio: 9 / 16;
   background-color: var(--styling-card-background-color);
 }
 
@@ -772,21 +773,21 @@
 }
 
 .styling__card::before {
-  width: 32.4022%;
+  width: var(--styling-play-width);
   aspect-ratio: 116 / 76;
-  border: 0.0625rem solid var(--page-background-color);
+  border: 0.125rem solid var(--page-background-color);
   border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(var(--styling-play-angle)) scale(var(--styling-play-scale));
+  transform: translate(-50%, -50%) rotate(var(--styling-play-angle));
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .styling__card::after {
-  width: 11.7318%;
+  width: var(--styling-triangle-width);
   aspect-ratio: 42 / 48;
   transform-origin: 33.3333% 50%;
-  transform: translate(-33.3333%, -50%) scale(var(--styling-play-scale));
+  transform: translate(-33.3333%, -50%);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-  background-color: var(--styling-play-icon-color);
+  background-color: var(--page-background-color);
 }
 
 /* 스타일링 재생 아이콘 호버 */
@@ -796,7 +797,7 @@
 }
 
 .styling__card.is-preview-active::before {
-  transform: translate(-50%, -50%) rotate(0deg) scale(calc(var(--styling-play-scale) * 1.15), var(--styling-play-scale));
+  transform: translate(-50%, -50%) rotate(0deg) scaleX(1.15);
 }
 
 .styling__viewport.is-dragging .styling__card::before,
@@ -814,6 +815,7 @@
   }
 }
 
+.styling__thumbnail,
 .styling__video {
   position: absolute;
   inset: 0;
@@ -823,17 +825,39 @@
   pointer-events: none;
 }
 
-.styling__video:not([src], [poster], :has(source[src])) {
-  visibility: hidden;
+.styling__video {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 스타일링 02 영상 원본의 왼쪽 검은 경계 제거 */
+.styling__card[data-video-src="images/styling_02.mp4"] .styling__video {
+  object-position: right center;
+}
+
+.styling__card.is-preview-active .styling__video {
+  opacity: 1;
+}
+
+.styling__video.is-loading,
+.styling__viewport.is-dragging .styling__video {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .styling__video {
+    transition: none;
+  }
 }
 
 /* 태블릿 이하 스타일링 */
 @media (max-width: 1024px) {
   .styling {
-    --styling-play-scale: 1;
+    --styling-play-width: 25.5%;
+    --styling-triangle-width: 9.125%;
     --styling-play-angle: 18deg;
 
-    padding-block: clamp(7rem, 20.3125vw, 13rem) clamp(3rem, 9.18vw, 5.875rem);
+    padding-block: clamp(7rem, 20.3125vw, 13rem) clamp(3rem, 6.738281vw, 4.3125rem);
   }
 
   .styling__viewport {
@@ -841,26 +865,31 @@
   }
 
   .styling__card {
-    flex-basis: 25.78125%;
+    flex-basis: 25.683594%;
+  }
+
+  .styling__track {
+    gap: 4.394531%;
   }
 }
 
 /* 모바일 스타일링 */
 @media (max-width: 600px) {
   .styling {
-    --styling-play-scale: 0.9;
+    --styling-play-width: 20%;
+    --styling-triangle-width: 7.6%;
 
-    padding-block: clamp(8rem, 55.5vw, 13.875rem) clamp(6rem, 34.5vw, 8.625rem);
+    padding-block: clamp(8rem, 47.5vw, 11.875rem) clamp(4rem, 26.5vw, 6.625rem);
   }
 
   .styling__track {
     position: relative;
-    inset-inline-start: -17.0625%;
-    gap: 10%;
+    inset-inline-start: -17.125%;
+    gap: 11.25%;
   }
 
   .styling__card {
-    flex-basis: 65.875%;
+    flex-basis: 65.75%;
   }
 }
 
